@@ -2566,7 +2566,7 @@
       "checksum": "d9141be2d2ba5a7b1b8a4c9bf508999c"
     },
     "scripts/run_tests.R": {
-      "checksum": "cbead0fff04105ffa6fe101be561db3c"
+      "checksum": "da114b23531b9577adbe25d43c5cf825"
     },
     "scripts/seed_demo.R": {
       "checksum": "9c0ba943d3be29d69074667358b1401a"
@@ -2587,7 +2587,7 @@
       "checksum": "6442d6c6526f1b2e1a366f77d0899b76"
     },
     "tests/testthat/test-equilibria.R": {
-      "checksum": "4c23f01d6a57aea1f125cf4f6298ab8a"
+      "checksum": "e38f0814c9d33c16f8e70113beaa255b"
     },
     "tests/testthat/test-export.R": {
       "checksum": "214f85a0b03012f6ded193a47e180da2"
