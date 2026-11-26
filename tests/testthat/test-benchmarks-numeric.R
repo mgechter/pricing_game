@@ -1,5 +1,7 @@
 # The numerical benchmark solvers must agree with the hand-derived closed forms
 # on the models where a closed form exists.
+# A check within so many dollars is written expect_lt(abs(actual - expected), dollars),
+# since expect_equal's tolerance is a share of the value, not an amount.
 
 hp  <- function(...) modifyList(list(V = 250, t = 1, L = 100, M = 100, mc = 0), list(...))
 hpc <- function(...) hp(coverage_decay = TRUE, ...)
@@ -25,15 +27,15 @@ test_that("numerical NE responds to marginal cost in Hotelling (mc + t*L)", {
 
 test_that("collusive price = V without coverage decay, = V - t*L/2 with it", {
   # no decay: joint profit climbs to the reservation price
-  expect_equal(collusive_price_numeric("hotelling_linear", hp()), 250, tolerance = 0.5)
+  expect_lt(abs(collusive_price_numeric("hotelling_linear", hp()) - 250), 0.5)
   expect_gt(collusive_price_numeric("hotelling_linear", hp()),
             monopoly_price("hotelling_linear", hp()))
 
   # with decay: the market empties from the middle past the covered boundary, so
   # the joint optimum sits exactly on the textbook line
   for (t in c(1, 0.5)) {
-    expect_equal(collusive_price_numeric("hotelling_linear", hpc(t = t)),
-                 monopoly_price("hotelling_linear", hpc(t = t)), tolerance = 0.5)
+    expect_lt(abs(collusive_price_numeric("hotelling_linear", hpc(t = t)) -
+                  monopoly_price("hotelling_linear", hpc(t = t))), 0.5)
   }
 })
 
@@ -49,17 +51,17 @@ test_that("coverage decay: symmetric high prices leave the market partly unserve
 })
 
 test_that("numerical collusive price matches the closed form for Bertrand", {
-  expect_equal(collusive_price_numeric("bertrand_homogeneous", bp()),
-               monopoly_price("bertrand_homogeneous", bp()), tolerance = 0.2)   # 50
-  expect_equal(collusive_price_numeric("bertrand_homogeneous", bp(mc = 20)),
-               60, tolerance = 0.2)                                             # (100+20)/2
+  expect_lt(abs(collusive_price_numeric("bertrand_homogeneous", bp()) -
+                monopoly_price("bertrand_homogeneous", bp())), 0.2)             # 50
+  expect_lt(abs(collusive_price_numeric("bertrand_homogeneous", bp(mc = 20)) - 60),
+            0.2)                                                                # (100+20)/2
 })
 
 test_that("best_response agrees with the Hotelling closed form in the interior", {
   p <- hp(t = 1)
   for (pj in c(120, 160, 200)) {
-    expect_equal(best_response("hotelling_linear", p, pj)$price,
-                 best_response_interior_hotelling(p, pj), tolerance = 0.3)
+    expect_lt(abs(best_response("hotelling_linear", p, pj)$price -
+                  best_response_interior_hotelling(p, pj)), 0.3)
   }
 })
 

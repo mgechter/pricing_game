@@ -1,4 +1,6 @@
 # Benchmark prices and best responses.
+# A check within so many dollars is written expect_lt(abs(actual - expected), dollars),
+# since expect_equal's tolerance is a share of the value, not an amount.
 
 dem <- function(id) load_games(GAMES_PATH)[[id]]$demand
 
@@ -32,13 +34,13 @@ test_that("resolve_benchmarks(method = 'closed') returns the exact closed forms"
 test_that("grid best response matches the closed form in the Hotelling interior", {
   p  <- list(V = 250, t = 1, L = 100, M = 100, mc = 0)
   br <- best_response("hotelling_linear", p, rival_price = 180, by = 0.5)
-  expect_equal(br$price, best_response_interior_hotelling(p, 180), tolerance = 0.5)  # 140
+  expect_lt(abs(br$price - best_response_interior_hotelling(p, 180)), 0.5)  # 140
   expect_equal(nrow(br$curve), length(seq(0, 250, by = 0.5)))
 })
 
 test_that("Bertrand best response undercuts, capped at the monopoly price", {
   p <- list(choke = 100, mc = 0)
   expect_lt(best_response("bertrand_homogeneous", p, rival_price = 30, by = 0.5)$price, 30)
-  expect_equal(best_response("bertrand_homogeneous", p, rival_price = 90, by = 0.5)$price,
-               50, tolerance = 0.5)
+  expect_lt(abs(best_response("bertrand_homogeneous", p, rival_price = 90, by = 0.5)$price - 50),
+            0.5)
 })
