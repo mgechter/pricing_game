@@ -2578,7 +2578,7 @@
       "checksum": "e1372d21eb143c10a2f7e9bd919c57cc"
     },
     "tests/testthat/test-benchmarks-numeric.R": {
-      "checksum": "17312f2e72f2548f0711d8adabaaaf61"
+      "checksum": "95298e5214b3468f36959ee2b52edd84"
     },
     "tests/testthat/test-debrief.R": {
       "checksum": "52936d09369a98415bcf0284617e9103"
@@ -2587,7 +2587,7 @@
       "checksum": "6442d6c6526f1b2e1a366f77d0899b76"
     },
     "tests/testthat/test-equilibria.R": {
-      "checksum": "e38f0814c9d33c16f8e70113beaa255b"
+      "checksum": "383d29a96cc9ec6a5a929e40c2eb533d"
     },
     "tests/testthat/test-export.R": {
       "checksum": "214f85a0b03012f6ded193a47e180da2"
