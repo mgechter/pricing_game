@@ -19,7 +19,7 @@ test_that("resolve_benchmarks turns 'compute' into numbers (numeric by default)"
   expect_equal(g$benchmarks$ne, 100, tolerance = 0.05)          # numeric fixed point
   expect_equal(g$benchmarks$monopoly, 150)                      # closed-form reference
   # coverage_decay is on for the rebuilt games, so collusive == monopoly
-  expect_equal(g$benchmarks$collusive, 200, tolerance = 0.5)    # numeric joint-profit max
+  expect_equal(g$benchmarks$collusive, 150, tolerance = 0.01)   # numeric joint-profit max
 })
 
 test_that("resolve_benchmarks(method = 'closed') returns the exact closed forms", {
