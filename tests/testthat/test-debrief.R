@@ -36,7 +36,7 @@ test_that("dbf_price_history: a row per player, rivals adjacent, a no-show blank
 
   d <- dbf_load(con, sid)
   h <- dbf_price_history(d)
-  expect_equal(names(h), c("Market", "Player", sprintf("Round %d", 1:5)))
+  expect_equal(names(h), c("Market", "Player", sprintf("Round %d", seq_len(d$session$n_rounds))))
   expect_equal(nrow(h), 5)
   hn <- sub(" (shadow)", "", h$Player, fixed = TRUE)
   expect_setequal(hn, nms)
@@ -74,6 +74,7 @@ test_that("the projector's Price history view shows the table in place of chart 
   join(con, sid, c("Ann", "Ben")); sl_start_game(con, sid, seed = 1)
   play_out(con, sid, 25)
   sl_set_projector(con, sid, "history")
+  nr <- sl_session(con, sid)$n_rounds        # the last round's column, from games.yaml
   shiny::testServer(display_server, args = list(con = con), {
     session$elapse(1100)
     scr <- as.character(output$screen$html)
@@ -81,7 +82,7 @@ test_that("the projector's Price history view shows the table in place of chart 
     expect_no_match(scr, "Leaderboard", fixed = TRUE)
     expect_match(output$history, "$25.00", fixed = TRUE)
     expect_match(output$history, "Ann", fixed = TRUE)
-    expect_match(output$history, "Round 5", fixed = TRUE)
+    expect_match(output$history, sprintf("Round %d", nr), fixed = TRUE)
   })
 })
 
