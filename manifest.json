@@ -2581,7 +2581,7 @@
       "checksum": "95298e5214b3468f36959ee2b52edd84"
     },
     "tests/testthat/test-debrief.R": {
-      "checksum": "52936d09369a98415bcf0284617e9103"
+      "checksum": "25c1c66342ad110346940d9c842360c6"
     },
     "tests/testthat/test-demand.R": {
       "checksum": "6442d6c6526f1b2e1a366f77d0899b76"
