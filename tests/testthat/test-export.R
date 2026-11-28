@@ -83,3 +83,14 @@ test_that("bundle writes to a valid ZIP and to xlsx", {
   x <- write_bundle_xlsx(b, tempfile(fileext = ".xlsx"))
   expect_true(file.exists(x) && file.size(x) > 0)
 })
+
+test_that("the benchmarks' t column is the game's t, never Bertrand's tie rule", {
+  # `p$t` partially matched Bertrand's `tie` parameter, so its row read "split"
+  con <- fresh_db()
+  s1 <- make_scored(con, "bertrand")
+  s2 <- make_scored(con, "hotelling_low", price = 60)
+  bm <- sl_export_bundle(con, c(s1, s2))$benchmarks
+  expect_true(is.na(bm$t[bm$game_id == "bertrand"]))
+  expect_equal(bm$t[bm$game_id == "hotelling_low"],
+               sl_game(sl_session(con, s2))$demand$params$t)
+})
