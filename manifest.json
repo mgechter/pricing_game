@@ -2527,7 +2527,7 @@
       "checksum": "418318bd366d8bb9560109a2f76bc7ca"
     },
     "R/export.R": {
-      "checksum": "e1f740201a0dac000893ab68481d3b35"
+      "checksum": "5cf0e56e1210f7cd1f4dadcf5e72bb87"
     },
     "R/load_engine.R": {
       "checksum": "010afafb87bdd903b7723640fcb1dad2"
@@ -2590,7 +2590,7 @@
       "checksum": "383d29a96cc9ec6a5a929e40c2eb533d"
     },
     "tests/testthat/test-export.R": {
-      "checksum": "214f85a0b03012f6ded193a47e180da2"
+      "checksum": "b222522f8cd8551403ad0ed22fdf47a8"
     },
     "tests/testthat/test-player-reactivity.R": {
       "checksum": "1adae15d0751cf4112a1fdf7b1f549c3"
